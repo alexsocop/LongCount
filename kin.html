@@ -162,30 +162,36 @@
       direction: ltr;
     }
 
+    /* Scale both drawings from one unit. Their visible widths determine the
+       width of the pair, so a one-dot numeral takes less space than 19. */
     .mayan-calendar-cell {
+      container-type: inline-size;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       min-width: 0;
-      min-height: 132px;
-      padding: 14px 10px;
-      border: 0;
-      box-sizing: border-box;
       text-align: center;
     }
-
-    .mayan-number {
-      font-family: "Noto Sans Mayan Numerals", sans-serif;
-      font-size: clamp(52px, 10vw, 82px);
-      line-height: 1;
-      font-weight: 400;
+    .calendar-visual {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      direction: ltr;
+      font-size: min(82px, 14vw);
+      font-size: min(82px, max(56px, 10vw), 48cqi);
+      gap: .16em;
+      height: 1.32em;
+      color: inherit;
+      fill: currentColor;
     }
-
-    .mayan-number.fallback-number {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      font-size: clamp(34px, 7vw, 54px);
-    }
+    .calendar-visual > * {flex: none; display: block}
+    .numeral-slot {height:1em; width:var(--ink-width, .7em)}
+    .numeral-slot svg {display:block; width:100%; height:100%; overflow:visible}
+    .mayan-number {font:400 1000px "Noto Sans Mayan Numerals",sans-serif; letter-spacing:0}
+    .calendar-glyph {width:1em; height:1.23em}
+    .numeral-slot.decimal {display:grid;place-items:center}
+    .fallback-number {font:inherit;font-size:.4em;line-height:1;overflow-wrap:anywhere}
 
     .mayan-calendar-label {
       margin-top: 8px;
@@ -241,47 +247,6 @@
       .small { color: #bbb; }
     }
 
-    /* Reserve space for rotated numerals independently of their font metrics. */
-    .calendar-visual {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-sizing: border-box;
-      
-      gap: 8px;
-      direction: ltr;
-      width: 100%;
-      min-height: 104px;
-    }
-    .numeral-slot {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 88px;
-      height: 100px;
-      flex: 0 0 88px;
-    }
-    .mayan-number:not(.fallback-number) {
-      display: inline-block;
-      transform: rotate(-90deg);
-      transform-origin: center;
-    }
-    .calendar-glyph {
-      width: 78px;
-      height: 100px;
-      flex: 0 0 78px;
-      color: inherit;
-      fill: currentColor;
-    }
-    .fallback-number { overflow-wrap: anywhere; max-width: 100%; }
-    @media (max-width: 480px) {
-      .calendar-visual { gap: 3px; min-height: 80px;  }
-      .numeral-slot { width: 50px; height: 76px; flex-basis: 50px; }
-      .calendar-glyph { width: 50px; height: 76px; flex-basis: 50px; }
-      .calendar-visual .mayan-number { font-size: 56px; }
-      .calendar-visual .fallback-number { font-size: 25px; }
-      .mayan-calendar-cell { padding-inline: 5px; }
-    }
       body { background:var(--paper); color:var(--ink); max-width:1100px; margin:20px auto; padding:0 18px; }
     [hidden] { display:none!important }
     button,select,input { color:inherit; border:1px solid var(--rule); border-radius:7px; padding:8px 12px; background:var(--panel); }
@@ -298,8 +263,8 @@
     #navigation button:hover {background:var(--wash)}
     #daily h1,#research h2 {font-family:inherit; font-weight:500; font-size:clamp(26px,4vw,38px);margin:24px 0 12px}
     #daily .value { font-size:clamp(20px,2.6vw,30px) }
-    .mayan-calendar-cell {border:none; border-radius:0; padding:8px 4px; min-height:110px}
-    .calendar-visual {padding:0}
+    .mayan-calendar-cell {border:none; border-radius:0; padding:8px 4px; min-height:0}
+
     .mayan-calendar-label {font-size:16px}
     .mayan-calendar-grid {gap:18px 10px}
     #research {font-size:15px;line-height:1.5}
@@ -339,12 +304,12 @@
       #research fieldset,#research details,.box {padding:10px}
       #research .interval {margin:0}
       .mayan-calendar-label {font-size:14px}
-      .calendar-visual {gap:2px}
-      .numeral-slot,.calendar-glyph {width:min(17vw,70px);flex-basis:min(17vw,70px);height:76px}
-      .calendar-visual .mayan-number {font-size:min(15vw,64px)}
-      .calendar-visual .fallback-number {font-size:22px}
+
+
+
+
     }
-#navigation button[aria-pressed=true] {background:var(--accent);color:var(--panel)} .groupBar{padding:10px;background:var(--wash);margin-top:12px} #research .scope{font-weight:600} .negative .calendar-visual{box-sizing:border-box}
+#navigation button[aria-pressed=true] {background:var(--accent);color:var(--panel)} .groupBar{padding:10px;background:var(--wash);margin-top:12px} #research .scope{font-weight:600}
 #fieldTip{position:sticky;top:4px;background:var(--wash);padding:10px;z-index:3;border-left:3px solid var(--accent)} #research details .minor{margin:6px 4px 0 0}
 
   :root{--ink:#151515;--muted:#565656;--paper:#fff;--panel:#fff;--rule:#ccc;--accent:#222;--wash:#eee;--warning:#222}
@@ -360,13 +325,13 @@
 #about p{margin-top:.5em}
 #daily,#todayBlock,.result,.mayan-calendar-panel{width:100%;margin-inline:auto}
 #diary,#resultDiary,#pageTitle{text-align:center;margin-inline:auto;padding-inline:0}
-.calendar-visual,.negative .calendar-visual{padding:0;max-width:100%;width:100%;min-height:108px;justify-content:center;gap:6px}
+
 .mayan-calendar-cell{justify-content:flex-start;padding:8px 4px;border:1.5px solid transparent;border-radius:14px}
 .mayan-calendar-cell.negative{border-color:currentColor}
-.mayan-calendar-cell .calendar-visual{border:0}
+
 .mayan-calendar-grid{margin-inline:auto;justify-items:stretch}
 .mayan-calendar-label{max-width:100%;line-height:1.25}
-.calendar-glyph,.numeral-slot{flex:0 0 min(42%,85px);width:min(42%,85px)}
+
 #daily .settings{background:var(--wash);border-radius:10px;padding:12px;margin-block:12px}
 #daily .settings summary,#advanced summary{cursor:pointer;font-weight:650;text-align:center}
 #daily label input,#advancedFields select,#advancedFields input,#dailyCorr{max-width:100%;min-width:0}
@@ -388,10 +353,10 @@ input[type=checkbox]{accent-color:var(--accent)}
 #research .resultLine details{min-width:0}
 @media(max-width:660px){
  #daily .converter{padding:12px}
- .mayan-calendar-cell .calendar-visual{min-height:75px;gap:2px}
- .calendar-visual .calendar-glyph,.calendar-visual .numeral-slot{width:44%;flex-basis:44%;height:72px}
- .calendar-visual .numeral-slot .mayan-number{font-size:min(13vw,56px)}
- .calendar-visual .numeral-slot .fallback-number{font-size:20px}
+
+
+
+
  #daily .settings-inner input[type=number]{width:115px}
  #daily .settings{font-size:14px}
  .mayan-calendar-cell .mayan-calendar-label{font-size:14px}
@@ -401,9 +366,9 @@ html{scrollbar-gutter:stable both-edges}
 #advanced .resultLine details{pointer-events:auto}
 #advanced .resultLine summary{display:none}
 #daily .value,#daily .label,#pageTitle{width:100%;text-align:center}
-#research .calendar-visual .numeral-slot,#research .calendar-visual .calendar-glyph{flex-basis:min(43%,80px)}
-#research .resultLine .calendar-visual .mayan-number{font-size:min(12vw,70px)}
-#research .resultLine .calendar-visual .fallback-number{font-size:min(6vw,28px)}
+
+
+
 @media(max-width:500px){#research .fields{grid-template-columns:repeat(2,minmax(0,1fr))}#research .fields label:only-child{grid-column:1/-1}}
 #daily #converter{max-width:none;width:100%;border:0;padding:0;margin:0 auto 28px;font-size:15px;line-height:1.5}
 #daily #converterTitle{text-align:start;font-size:clamp(26px,4vw,38px);font-weight:500;margin:24px 0 12px}
@@ -1546,6 +1511,41 @@ html{scrollbar-gutter:stable both-edges}
       return String(value);
     }
 
+    // Vertical ink bounds in the embedded Noto Sans Mayan Numerals font
+    // (1000 units per em). After rotation these become horizontal limits.
+    const numeralBounds = [
+      [-21,394], ...Array(4).fill([-6,142]), [0,103], ...Array(4).fill([0,307]),
+      [0,276], ...Array(4).fill([0,480]), [0,449], ...Array(4).fill([0,653])
+    ];
+    function numeralDrawing(value) {
+      const slot = document.createElement('span');
+      slot.className = 'numeral-slot';
+      const bounds = numeralBounds[value];
+      if (!bounds) {
+        const fallback = document.createElement('span');
+        fallback.className = 'fallback-number';
+        fallback.textContent = String(value);
+        slot.classList.add('decimal');
+        slot.append(fallback);
+        return slot;
+      }
+      const [bottom,top] = bounds;
+      const width = top - bottom;
+      const center = value === 0 ? 438.5 : 479;
+      slot.style.setProperty('--ink-width', (width / 1000) + 'em');
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns,'svg');
+      svg.setAttribute('viewBox',[-top,-center-500,width,1000].join(' '));
+      svg.setAttribute('focusable','false');
+      const text = document.createElementNS(ns,'text');
+      text.setAttribute('class','mayan-number');
+      text.setAttribute('transform','rotate(-90)');
+      text.textContent = mayanNumeralCharacter(value);
+      svg.append(text);
+      slot.append(svg);
+      return slot;
+    }
+
     function renderMayanCalendar(containerId, data) {
       const container = typeof containerId==='string'?document.getElementById(containerId):containerId;
       if (!container) return;
@@ -1577,14 +1577,6 @@ html{scrollbar-gutter:stable both-edges}
         if (entry.value < 0) cell.classList.add("negative");
         cell.setAttribute("aria-label", `${entry.value} ${entry.label}`);
 
-        const numeral = document.createElement("span");
-        numeral.className = "mayan-number";
-        if (!Number.isInteger(entry.value) || Math.abs(entry.value) > 19) {
-          numeral.classList.add("fallback-number");
-        }
-        numeral.setAttribute("aria-hidden", "true");
-        numeral.textContent = mayanNumeralCharacter(Math.abs(entry.value));
-
         const label = document.createElement("span");
         label.className = "mayan-calendar-label";
         label.setAttribute("aria-hidden", "true");
@@ -1593,10 +1585,7 @@ html{scrollbar-gutter:stable both-edges}
         const visual = document.createElement("div");
         visual.className = "calendar-visual";
         visual.setAttribute("aria-hidden", "true");
-        const numeralSlot = document.createElement("span");
-        numeralSlot.className = "numeral-slot";
-        numeralSlot.append(numeral);
-        visual.append(numeralSlot);
+        visual.append(numeralDrawing(Math.abs(entry.value)));
         if (entry.glyph) {
           const namespace = "http://www.w3.org/2000/svg";
           const glyph = document.createElementNS(namespace, "svg");
