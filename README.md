@@ -1,682 +1,263 @@
 # LongCount
 
-**LongCount** is an open-source Maya calendar converter. It converts dates between the proleptic Gregorian calendar and the Maya Long Count and displays the corresponding **Cholqʼij**, **Haabʼ**, and **Lord of the Night**.
+[Open the Maya calendar](https://alexsocop.github.io/LongCount/kin.html) · [Download the offline application](https://raw.githubusercontent.com/alexsocop/LongCount/main/kin.html) · [Python command line](#python-command-line)
 
-The project includes a browser-based interface in `kin.html` and a command-line implementation in `long_count.py`.
+LongCount is free, open-source software for reading Maya calendar dates. Convert a Gregorian or Julian date to the Maya Long Count, read the corresponding day in Mayan numerals and glyphs, or work backward from a partially preserved inscription.
 
-- Live application: <https://alexsocop.github.io/LongCount/kin.html>
-- Source code: <https://github.com/alexsocop/LongCount>
+The [browser application](kin.html) includes date searches, distance calculations, lunar ages, eclipse predictions, and exports. The [Python program](long_count.py) provides Gregorian and Long Count conversion in a terminal.
 
-Contributions, corrections, translation improvements, and culturally informed review are welcome.
+[Quick start](#try-a-conversion) · [Calendar defaults](#why-two-results-can-differ) · [Find dates](#find-dates-from-incomplete-information) · [Distances](#calculate-distances) · [Astronomy](#ritual-cycles-and-astronomy) · [Credits](#project-and-acknowledgments)
 
----
+## Try a conversion
 
-## Features
+1. Open [LongCount](https://alexsocop.github.io/LongCount/kin.html) and select **Date Converter**.
+2. Leave **Input calendar** on **Western date (Gregorian date)**.
+3. Enter `2012/12/21` and select **Convert**.
 
-The browser application can:
+With the default settings, you should see this diary entry.
 
-- display todayʼs Maya calendar date automatically;
-- convert a Gregorian date to the Long Count and associated cycles;
-- convert a Long Count date to the Gregorian calendar;
-- calculate the 260-day **Cholqʼij** cycle using Kʼicheʼ day names;
-- calculate the **Haabʼ** in either standard or Community Gran Wayebʼ mode;
-- calculate the **Lords of the Night** (`G1`–`G9`);
-- display the calendar in a two-column Mayan-numeral arrangement;
-- optionally display the Extended Long Count from Alautun through Kin;
-- switch automatically to the Extended Long Count for sufficiently distant dates;
-- accept signed Long Count components and normalize noncanonical input;
-- select an interface language from the page;
-- detect the userʼs preferred browser language;
-- remember a manually selected language when browser storage is available; and
-- support right-to-left layout for Arabic.
+> 13.0.0.0.0 – 4 Ajpuʼ – 8 Kumkʼu – G9 — 2012/12/21
 
-The Python version also provides an arrow-key terminal interface, preserves command-line use, and supports configurable correlation, Haabʼ numbering, and strict Long Count validation.
+Read the line from left to right as **Long Count – Cholqʼij – Haabʼ – Lord of the Night — Gregorian date**. To reverse the conversion, choose **Long Count date** and enter `13.0.0.0.0`.
 
----
+To run the application offline, save [kin.html](https://raw.githubusercontent.com/alexsocop/LongCount/main/kin.html) and open it in a modern browser with JavaScript enabled. If the link displays source code, use **Save As** and keep the `.html` extension. The file embeds the numeral font, period glyphs, and calculation libraries. No installation, server, or build step is required.
 
-## Calendar systems displayed
+## Why two results can differ
 
-The application combines several independent counts:
+**Check the correlation and Haabʼ mode before comparing dates.** The application shows the active settings above the input fields.
 
-- **Long Count:** a continuous count of elapsed days;
-- **Cholqʼij (Tzolkʼin):** a 260-day cycle formed from 13 numbers and 20 day names;
-- **Haabʼ:** a 365-day cycle consisting of 18 periods of 20 days plus Wayebʼ;
-- **Community Gran Wayebʼ adjustment:** an alternative, community-informed way of labeling the Haabʼ around the end of a 52-Haab block; and
-- **Lords of the Night:** a repeating nine-day sequence from `G1` to `G9`.
+| Tool | Default correlation | Haabʼ model |
+| --- | ---: | --- |
+| Today and Date Converter | 584283 | Community Gran Wayebʼ, switchable to standard |
+| Find dates, Distances, and Eclipses | 584285 | Standard continuous 365-day Haabʼ |
+| Python command line | 584283 | Community Gran Wayebʼ, switchable to standard |
 
-These counts advance from the same absolute date, but they are calculated independently. Switching the Haabʼ mode changes only the Haabʼ designation. It does not change the Gregorian date, Julian Day Number, Long Count, Cholqʼij, or Lord of the Night.
+The **correlation** connects Long Count `0.0.0.0.0` to a Julian Day Number (JDN). Increasing the correlation by one day moves a fixed Long Count one day later on the Western calendar. Changing only the **Haabʼ mode** changes the Haabʼ label while keeping the date, Long Count, Cholqʼij, and Lord of the Night fixed.
 
----
+For example, keep the correlation at `584283`, open **Advanced calendar settings**, and switch to **Standard continuous 365-day Haabʼ**. Only the Haabʼ entry changes.
 
-## Diary format
+> 13.0.0.0.0 – 4 Ajpuʼ – 3 Kʼankʼin – G9 — 2012/12/21
 
-The summarized output uses this order:
+To reproduce this result in **Find dates**, change its correlation to `584283` and search for `13.0.0.0.0`. For a reproducible comparison, record the input calendar, correlation, Haabʼ mode, year numbering, and any lunar settings.
 
-```text
-Long Count - Cholqʼij - Haabʼ - Lord of the Night - Gregorian
-```
+## Browser guide
 
-Because the HTML currently opens in Community Gran Wayebʼ mode, its default result for December 21, 2012 is:
+| Section | Use it to |
+| --- | --- |
+| **Today** | Read the device’s local date in diary format, Mayan numerals, and period glyphs. |
+| **Date Converter** | Convert one known date and inspect the Calendar Round, Gregorian and Julian dates, JDN, elapsed Maya days, ritual cycles, and lunar ages. |
+| **Find dates** | Recover candidate dates from incomplete Long Counts, Calendar Round clues, or astronomical conditions. |
+| **Distances** | Add or subtract a distance number, infer an unknown interval, or solve a sequence of linked dates. |
+| **Eclipses** | List solar and lunar eclipses visible from Chichén Itzá during a four-year window beginning on a Long Count date. |
+| **About** | Read the project history, community acknowledgments, and research credits. |
 
-```text
-13.0.0.0.0 - 4 Ajpuʼ - 8 Kumkʼu - G9 - 2012-12-21
-```
+### Entering a date
 
-For the same physical date, standard continuous Haabʼ mode produces:
+The browser accepts year-first and day-first Western dates. Use the same separator throughout a date. All the examples below represent 5 January 2026 when interpreted in the indicated order.
 
-```text
-13.0.0.0.0 - 4 Ajpuʼ - 3 Kʼankʼin - G9 - 2012-12-21
-```
+| Input style | Year first | Day first |
+| --- | --- | --- |
+| Slashes | `2026/01/05` | `05/01/2026` |
+| Hyphens | `2026-01-05` | `05-01-2026` |
+| Periods | `2026.01.05` | `05.01.2026` |
+| Compact, zero-padded | `20260105` | `05012026` |
+| Compact, unpadded | `202615` | `512026` |
 
-This difference is intentional. The Long Count, Cholqʼij, Lord of the Night, and Gregorian date remain unchanged; only the selected Haabʼ model differs.
+When a compact entry has several valid readings, choose the intended date from the list. For example, `2026111` can mean 11 January or 1 November 2026, among other possibilities. Use separators and a four-digit year to avoid ambiguity.
 
-### Detailed output
+**Calendar and year numbering.** Choose Gregorian, Julian, the mixed 1582 option, or Long Count. The mixed option interprets dates through `1582/10/04` as Julian and later input as Gregorian. For historical work, choose a calendar explicitly when local adoption dates matter. Historical numbering uses `-1` for 1 BCE and skips year zero. Astronomical numbering uses `0` for 1 BCE and `-1` for 2 BCE.
 
-The converter also displays:
+**Advanced calendar settings** starts collapsed. It contains the correlation, Haabʼ mode, output format, year numbering, day names, Maya new moon anchor, and Extended Long Count option. Reset the correlation or new moon separately, or use **Reset settings** to restore the converter defaults. The browser remembers the panel’s open or closed state and your selected interface language when local storage is available.
 
-- the Long Count components;
-- a two-column calendar arrangement using Unicode Mayan numerals;
-- the Cholqʼij number and day name;
-- the Haabʼ day and period;
-- the Lord of the Night; and
-- the Gregorian date.
+### Reading a Long Count
 
-### Extended Long Count
+Enter five integers separated by periods or spaces, in the order `Bʼakʼtun.Kʼatun.Tun.Winal.Kin`. The converter totals the elapsed days and normalizes the components, including signed values.
 
-Both the browser and command-line versions can display:
+| Input | Normalized result | Meaning |
+| --- | --- | --- |
+| `0.0.0.0.-1` | `-1.19.19.17.19` | One day before the epoch |
+| `13.0.0.0.-1` | `12.19.19.17.19` | One day before `13.0.0.0.0` |
+| `20.0.0.0.0` | `0.0.0.1.0.0.0.0.0` | One Piktun, shown in extended form |
 
-```text
-Alautun.Kʼinchiltun.Kalabtun.Piktun.Bʼakʼtun.Kʼatun.Tun.Winal.Kin
-```
+The five usual positions have these values.
 
-The larger units are:
+| Unit | Days | Normalized position |
+| --- | ---: | --- |
+| Bʼakʼtun | 144,000 | Leading coefficient in the five-part count |
+| Kʼatun | 7,200 | 0–19 |
+| Tun | 360 | 0–19 |
+| Winal | 20 | 0–17 |
+| Kin | 1 | 0–19 |
 
-| Unit | Equivalent | Days |
-|---|---:|---:|
+One Tun contains **18 Winal**. Each other step up the count multiplies by 20. **Show the Extended Long Count** adds four higher positions. The converter and Python program automatically use extended output when the absolute value of the normalized Bʼakʼtun coefficient reaches 20.
+
+`Alautun.Kʼinchiltun.Kalabtun.Piktun.Bʼakʼtun.Kʼatun.Tun.Winal.Kin`
+
+This is an output convention. Enter a five-part count even when the result will use nine positions. Read the numeral grid across each row, then down. The four rows pair Bʼakʼtun with Kʼatun, Tun with Winal, Kin with Cholqʼij, and Haabʼ with the Lord of the Night. A rounded outline and a minus sign mark a negative coefficient in this application.
+
+<details>
+<summary>Long Count arithmetic and higher units</summary>
+
+For a count written as B.K.T.W.D, elapsed days equal 144,000 × B + 7,200 × K + 360 × T + 20 × W + D. Normalization uses floor division and nonnegative remainders, including for dates before the epoch.
+
+| Higher unit | Equivalent | Days |
+| --- | --- | ---: |
 | Piktun | 20 Bʼakʼtun | 2,880,000 |
 | Kalabtun | 20 Piktun | 57,600,000 |
 | Kʼinchiltun | 20 Kalabtun | 1,152,000,000 |
 | Alautun | 20 Kʼinchiltun | 23,040,000,000 |
 
-In `kin.html`, users can select **Show the Extended Long Count** in the calculation settings. For an ordinary contemporary date, the four higher positions are zero. When the normalized Bʼakʼtun position reaches `20` or `-20`, the browser displays the extended form automatically, even if the option has not been selected.
+The extended display is a computational convention. It makes no historical claim about how exceptionally large values were written.
 
-For example:
+</details>
 
-```text
-20.0.0.0.0
-```
+### Find dates from incomplete information
 
-is displayed automatically in extended form as:
+Use `*` or an empty position for an unknown value, commas for alternatives, and hyphens for inclusive ranges. For example, `9.*.0.*.15` fixes the Bʼakʼtun, Tun, and Kin. A field containing `1,3,5-7` accepts 1, 3, 5, 6, or 7.
 
-```text
-0.0.0.1.0.0.0.0.0
-```
+**Try the lunar-age example** in **Find dates**. With the research defaults, enter the following clues or use the built-in example button.
 
-The extended notation used by this project is a practical computational representation. Extremely large Alautun values should not be interpreted as a claim about historically attested calendrical notation.
+| Field | Value |
+| --- | --- |
+| Long Count | `9.*.0.*.15` |
+| Cholqʼij number | `2` |
+| Maya age (days) | `15` |
+| Days of tolerance | `1` |
 
-### Mayan numeral display
+The three matches are `9.7.0.12.15`, `9.12.0.6.15`, and `9.17.0.0.15`. Expand any row to inspect the calculations and glyphs.
 
-The browser displays numerical coefficients with the Unicode **Mayan Numerals** characters `U+1D2E0–U+1D2F3`, representing the values `0–19`.
+You can also paste a Calendar Round such as `4 Ajaw 8 Cumku` into the Cholqʼij number field. **Group by Calendar Round** brings recurring dates together. A complete standard Calendar Round repeats every **18,980 days**.
 
-The regular display follows a two-column, zig-zag reading order:
+Under **Calendar settings**, the initial search interval runs from `0.0.0.0.0` through `19.19.19.17.19`. The default result limit is 500 and can be raised to 10,000. If a search reaches the limit, narrow the interval or add clues before treating the list as complete. For dates before the epoch, move the lower bound earlier.
 
-| Left column | Right column |
-|---|---|
-| Bʼakʼtun | Kʼatun |
-| Tun | Winal |
-| Kin | Cholqʼij |
-| Haabʼ | Lord of the Night |
+### Calculate distances
 
-When the Extended Long Count is displayed, its four higher positions are placed before Bʼakʼtun while the remaining calendrical values retain their order.
+A distance number counts from the right. Enter `1` for one Kin or `17.15.3` for 17 Tun, 15 Winal, and 3 Kin. Choose addition, subtraction, or both directions. Leave an interval blank to infer it from the dates on either side.
 
-The numeral font is hosted locally rather than loaded from an external service:
+The built-in three-date example starts with two known dates and adds one day to the second.
 
 ```text
-assets/fonts/NotoSansMayanNumerals-Regular.woff2
+9.0.0.0.0  +  0.0.17.15.3  =  9.0.17.15.3     (6,423 days)
+9.0.17.15.3  +  0.0.0.0.1  =  9.0.17.15.4     (1 day)
 ```
 
-Its license is stored alongside it:
+Add earlier or later steps to extend the chain. A known date can appear anywhere in it. Each date has its own filters. If too many combinations are possible, constrain a date or a distance.
 
-```text
-assets/fonts/OFL.txt
-```
+### Ritual cycles and astronomy
 
-The relative directory structure must be preserved. Uploading `kin.html` without the `assets/fonts/` files may cause the specialized Mayan numeral characters to depend on fonts installed on the visitorʼs device.
+**Find dates** and **Distances** accept the following additional clues. Enter the number alone for G and Y.
 
----
+| Field | Interpretation |
+| --- | --- |
+| G | Lord of the Night, 1–9 |
+| Y | Seven-day cycle, 1–7 |
+| 819-day count | Direction and day 0–818. Four directional stations span 3,276 days. |
+| Maya moon age | Estimated age using a mean lunation of 29.5306 days from the selected new moon, initially `9.17.0.0.0` |
+| Astronomical moon age | Days since the calculated conjunction. A new moon on the reference civil day is displayed as day zero. |
+| Solar or lunar eclipse | Select either type or both. Clear **Visible at Chichén Itzá only** to search worldwide. |
 
-## Core conversion model: Julian Day Number
+Enter lunar ages as whole days from 0 to 29. The default tolerance is **±2 days**. For lunar ages, the application rounds the calculated age to tenths before applying the tolerance. For eclipses, tolerance counts days from the event. Eclipse filters require a search span of at most 500 years.
 
-All conversions pass through a **Julian Day Number (JDN)**, an integer that identifies a day in a continuous sequence:
+**Worked comparison.** In Date Converter, use `1988/11/16`, correlation `584283`, and standard Haabʼ. The result is `12.18.15.9.19`, `4 Kawoq 2 Keh`, `G1`, `Y5`, and `West 796`. The Gregorian date and Julian date `1988/11/03` share JDN `2447482`. The Maya and astronomical lunar ages are approximately 9.10 and 6.90 days respectively because the two methods use different reference points.
 
-```text
-Gregorian ⇄ JDN ⇄ Maya calendar counts
-```
+**Eclipses** always uses local visibility at Chichén Itzá and reports peak times in Universal Time. Try the starting date `9.17.19.13.16` with correlation `584285`. The results include the solar eclipse of `0790/07/20` and the lunar eclipse of `0790/12/30` in Gregorian dates. The application limits astronomical calculations to astronomical years −4000 through 5000. Ancient eclipse predictions depend on the model of Earth’s rotation and the visibility criteria. Results can differ from those of other calculators.
 
-Once a date has been converted to a JDN, the program can:
+### Export results
 
-- measure elapsed days from the Long Count epoch;
-- break the result into Long Count units;
-- advance the Cholqʼij, Haabʼ, and Lords of the Night independently; and
-- locate a date within the repeating Community Gran Wayebʼ model.
+Open **Advanced results** for a single conversion. In a search or distance calculation, use the checkboxes to select the rows or chains to keep. You can also select all, clear the selection, or toggle highlighted rows. Choose **ODS** (default), **XLSX**, **TXT**, or **PDF**, then select **Export**. The export includes the calculation settings.
 
-The HTML uses proleptic Gregorian calculations. Negative years represent BCE dates using historical year numbering, so `-1` means 1 BCE. Year zero is not accepted.
+## Calendar conventions
 
----
+Both implementations use an integer **Julian Day Number** to connect a civil date to the Long Count. The Julian calendar is a way to write a date. The JDN identifies the day itself. For whole-day correlations, `elapsed Maya days = JDN − correlation`. The browser also accepts fractional correlations, using the containing civil day for calendar results and the fractional reference instant for astronomy.
 
-## Correlation constant
+At `0.0.0.0.0`, the standard alignment is `4 Ajpuʼ 8 Kumkʼu`, `G9`, `Y3`, and `East 3`. The Cholqʼij cycles through 13 coefficients and 20 day names in 260 days. The standard Haabʼ consists of 18 periods of 20 days and five days of Wayebʼ. The browser numbers ordinary days 0–19 and Wayebʼ 0–4.
 
-The project currently uses the GMT correlation constant:
+### Names and languages
 
-```text
-JDN 584283
-```
+The default Cholqʼij names are Kʼicheʼ. The Haabʼ month names are Yucatec. **Kej** is a Cholqʼij day and **Keh** is a Haabʼ month. The project uses **Keme** for the sixth day.
 
-In the HTML this is stored in `CORR_JDN`; the Python implementation refers to the corresponding Maya epoch JDN.
+<details>
+<summary>Day and month names in calendar order</summary>
 
-The correlation establishes:
+**Cholqʼij** — Imox, Iqʼ, Aqʼabʼal, Kʼat, Kan, Keme, Kej, Qʼanil, Toj, Tzʼiʼ, Bʼatzʼ, E, Aj, Iʼx, Tzʼikin, Ajmaq, Noʼj, Tijax, Kawoq, Ajpuʼ.
 
-```text
-Long Count 0.0.0.0.0 = JDN 584283
-```
+**Haabʼ** — Pop, Wo, Sip, Sotzʼ, Sek, Xul, Yaxkʼin, Mol, Chʼen, Yax, Sak, Keh, Mak, Kʼankʼin, Muwan, Pax, Kʼayab, Kumkʼu, Wayebʼ.
 
-The classical epoch alignments used by the calculation are:
+</details>
 
-```text
-0.0.0.0.0 - 4 Ajpuʼ - 8 Kumkʼu - G9
-```
+Use **Day names** to compare the Kʼicheʼ, Imixʼ–Ajaw, and colonial forms in detailed results. For example, the same Calendar Round can appear as `4 Kawoq 2 Keh`, `4 Kawak 2 Keh`, or `4 Cauac 2 Ceh`. In searches, unmarked `Kan` selects the fifth day in Kʼicheʼ and combined modes, and the fourth in colonial or Imixʼ–Ajaw mode. `Kʼan` always selects the fourth day.
 
-The `8 Kumkʼu` alignment belongs to **Long Count `0.0.0.0.0`**, not to `13.0.0.0.0`. After advancing 13 Bʼakʼtuns, the standard continuous Haabʼ result for December 21, 2012 is `3 Kʼankʼin`.
+The interface supports English, Spanish, Kʼicheʼ, Traditional Chinese (Taiwan), Japanese, Arabic, Hindi, Indonesian, Portuguese, and Bengali. Arabic uses a right-to-left layout while calendar notation retains its reading order.
 
-The Community Gran Wayebʼ anchor is separate from the GMT correlation. Changing Haabʼ modes does not move the Long Count epoch or change the Gregorian conversion.
+### Community Gran Wayebʼ adjustment
 
----
+The community model draws on knowledge shared in Guatemala by **Francisco Castro** and **Willy Barreno**. At the end of each 52-Haabʼ block, **13 days of Gran Wayebʼ replace the final five days of Wayebʼ**. The resulting block spans `52 × 365 − 5 + 13 = 18,988` days. This is eight days longer than a standard Calendar Round.
 
-## Long Count calculation
+The model anchors `0 Gran Wayebʼ` to `2013/01/02`. The table uses correlation `584283`.
 
-The Long Count uses mixed place values:
+| Gregorian date | Long Count | Cholqʼij | Community Haabʼ | G |
+| --- | --- | --- | --- | --- |
+| 2012/12/21 | 13.0.0.0.0 | 4 Ajpuʼ | 8 Kumkʼu | G9 |
+| 2013/01/01 | 13.0.0.0.11 | 2 Bʼatzʼ | 19 Kumkʼu | G2 |
+| 2013/01/02 | 13.0.0.0.12 | 3 E | 0 Gran Wayebʼ | G3 |
+| 2013/01/14 | 13.0.0.1.4 | 2 Kʼat | 12 Gran Wayebʼ | G6 |
+| 2013/01/15 | 13.0.0.1.5 | 3 Kan | 0 Pop | G7 |
 
-| Unit | Relationship | Days |
-|---|---:|---:|
-| Kin | 1 day | 1 |
-| Winal | 20 Kin | 20 |
-| Tun | 18 Winal | 360 |
-| Kʼatun | 20 Tun | 7,200 |
-| Bʼakʼtun | 20 Kʼatun | 144,000 |
+The calculation takes the nonnegative remainder of the days since the anchor modulo 18,988. Positions 0–12 belong to Gran Wayebʼ. Starting at position 13, the ordinary Haabʼ resumes at `0 Pop`. This rule extends backward and forward in time. It represents one community-informed interpretation and makes no claim to describe every Maya community or historical period.
 
-The program first calculates:
+An Ajqʼij also shared an excerpt from *Concepción Maya del Tiempo y sus Ciclos: Texto para Docentes* by Virginia Ajxup Pelicó, Pedro Eligio Ajxup Poroj, and Juan Zapil Xivir. The passage describes a 13-day Gran Wayebʼ at the end of a 52-year block. The publication year, publisher, edition, and page number remain unconfirmed.
 
-```text
-days_since_epoch = JDN - CORR_JDN
-```
+## Python command line
 
-It then divides the elapsed days into Bʼakʼtun, Kʼatun, Tun, Winal, and Kin. Most positions use a factor of 20, while one Tun contains 18 Winal, or 360 days.
-
----
-
-## Cholqʼij calculation
-
-The **Cholqʼij** is formed by combining:
-
-- a number cycle from `1` to `13`; and
-- a cycle of 20 Kʼicheʼ day names.
-
-Because 13 and 20 return to their starting combination every 260 days:
-
-```text
-LCM(13, 20) = 260
-```
-
-The HTML implementation uses the Kʼicheʼ-oriented identifiers:
-
-```javascript
-CHOLQIJ_NAMES
-cholqijFromDays(days)
-cholqijFull
-```
-
-The day names are:
-
-```text
-Imox, Iqʼ, Aqʼabʼal, Kʼat, Kan, Keme, Kej, Qʼanil, Toj, Tzʼiʼ,
-Bʼatzʼ, E, Aj, Iʼx, Tzʼikin, Ajmaq, Noʼj, Tijax, Kawoq, Ajpuʼ
-```
-
-The project uses **Keme**, rather than `Kame`, in the current Kʼicheʼ naming set.
-
-The Gran Wayebʼ adjustment does not alter the Cholqʼij. It continues to advance one position for each actual day.
-
----
-
-## Standard continuous Haabʼ
-
-Standard mode preserves an uninterrupted 365-day Haabʼ:
-
-```text
-18 × 20 + 5 = 365 days
-```
-
-The periods are:
-
-```text
-Pop, Wo, Sip, Sotzʼ, Sek, Xul, Yaxkʼin, Mol, Chʼen, Yax,
-Sak, Keh, Mak, Kʼankʼin, Muwan, Pax, Kʼayab, Kumkʼu, Wayebʼ
-```
-
-The first 18 periods contain 20 days each. Wayebʼ contains five days.
-
-With zero-based numbering, the sequence is:
-
-```text
-0 Pop ... 19 Pop
-0 Wo  ... 19 Wo
-...
-0 Kumkʼu ... 19 Kumkʼu
-0 Wayebʼ ... 4 Wayebʼ
-0 Pop
-```
-
-The day position is calculated from the Long Count epoch alignment:
-
-```text
-haab_index = (HAAB_START_ABS_INDEX + days_since_epoch) mod 365
-```
-
-No extra or replacement days are used in standard mode.
-
----
-
-## Community Gran Wayebʼ adjustment
-
-The HTML also includes a community-informed model based on a count supplied by an **Ajqʼij**.
-
-In this model, a 13-day **Gran Wayebʼ** replaces the regular five-day `0–4 Wayebʼ` at the end of each 52-Haab block. It is not added after a completed five-day Wayebʼ.
-
-The special period is numbered:
-
-```text
-0 Gran Wayebʼ
-1 Gran Wayebʼ
-...
-12 Gran Wayebʼ
-```
-
-Exactly 13 days numbered from zero therefore run from `0` through `12`.
-
-### Confirmed anchor
-
-The supplied count establishes:
-
-```text
-2013-01-02 = 13.0.0.0.12 = 3 E = 0 Gran Wayebʼ = G3
-```
-
-The 13-day sequence ends with:
-
-```text
-2013-01-14 = 12 Gran Wayebʼ
-```
-
-and the next day begins the ordinary Haabʼ at:
-
-```text
-2013-01-15 = 0 Pop
-```
-
-The preceding boundary dates are:
-
-| Gregorian date | Long Count | Cholqʼij | Community Haabʼ | Night Lord |
-|---|---|---|---|---|
-| 2012-12-21 | 13.0.0.0.0 | 4 Ajpuʼ | 8 Kumkʼu | G9 |
-| 2013-01-01 | 13.0.0.0.11 | 2 Bʼatzʼ | 19 Kumkʼu | G2 |
-| 2013-01-02 | 13.0.0.0.12 | 3 E | 0 Gran Wayebʼ | G3 |
-| 2013-01-14 | 13.0.0.1.4 | 2 Kʼat | 12 Gran Wayebʼ | G6 |
-| 2013-01-15 | 13.0.0.1.5 | 3 Kan | 0 Pop | G7 |
-
-### Cycle length
-
-Because Gran Wayebʼ replaces a regular five-day Wayebʼ, the repeating block is:
-
-```text
-(52 × 365) - 5 + 13 = 18,988 days
-```
-
-Equivalently, it contains:
-
-```text
-51 complete 365-day Haabʼ years
-+ 360 days of the 52nd Haabʼ
-+ 13 days of Gran Wayebʼ
-= 18,988 days
-```
-
-This differs from an additive model such as `52 × 365 + 13`. The current code does **not** use that additive model.
-
-The relevant constants are:
-
-```javascript
-const GREAT_WAYEB_ANCHOR_YEAR = 2013;
-const GREAT_WAYEB_ANCHOR_MONTH = 1;
-const GREAT_WAYEB_ANCHOR_DAY_OF_MONTH = 2;
-const GREAT_WAYEB_DAYS = 13;
-const HAAB_YEARS_PER_GREAT_CYCLE = 52;
-const REGULAR_HAAB_DAYS = 365;
-const REGULAR_WAYEB_DAYS = 5;
-
-const ORDINARY_DAYS_PER_GREAT_CYCLE =
-  HAAB_YEARS_PER_GREAT_CYCLE * REGULAR_HAAB_DAYS
-  - REGULAR_WAYEB_DAYS;
-
-const GREAT_WAYEB_CYCLE_DAYS =
-  ORDINARY_DAYS_PER_GREAT_CYCLE + GREAT_WAYEB_DAYS;
-```
-
-### Applying the rule backward and forward
-
-The program converts the anchor to JDN and calculates:
-
-```text
-position = floor_mod(date_JDN - anchor_JDN, 18,988)
-```
-
-Floor-modulo keeps the position non-negative, allowing the same rule to be extrapolated backward and forward:
-
-```text
-position 0  → 0 Gran Wayebʼ
-position 1  → 1 Gran Wayebʼ
-...
-position 12 → 12 Gran Wayebʼ
-position 13 → 0 Pop
-```
-
-For ordinary Haabʼ dates after the special period:
-
-```text
-regular_position = (position - 13) mod 365
-```
-
-The month and day are then derived from that regular position.
-
-### Cultural and interpretive scope
-
-The Community Gran Wayebʼ option represents a **specific community-informed calendrical model**. It is kept separate from the standard continuous Haabʼ so that the interface does not present two different interpretive traditions as though they were the same calculation.
-
-The Ajqʼij also shared an excerpt from:
-
-> *Concepción Maya del Tiempo y sus Ciclos: Texto para Docentes*, by Virginia Ajxup Pelicó, Pedro Eligio Ajxup Poroj, and Juan Zapil Xivir.
-
-The photographed passage describes a 13-day Gran Wayebʼ observed at the completion of each 52-year block. The publication year, publisher, edition, and page number will be added when the full bibliographic information becomes available.
-
-The code extrapolates the supplied rule mathematically. This should not be read as a claim that the model represents every Maya community, language, historical period, or scholarly interpretation.
-
----
-
-## Why the other counts do not change
-
-The Community Gran Wayebʼ mode changes how a physical date is **labeled within the Haabʼ model**. It does not insert fictional days into JDN or elapsed time.
-
-For a fixed Gregorian date:
-
-| Value | Changes when Haabʼ mode changes? |
-|---|---:|
-| Gregorian date | No |
-| JDN | No |
-| Long Count | No |
-| Cholqʼij | No |
-| Lord of the Night | No |
-| Haabʼ designation | Yes |
-
----
-
-## Haabʼ numbering
-
-The current HTML uses zero-based numbering:
-
-```text
-ordinary Haabʼ periods → 0–19
-regular Wayebʼ         → 0–4
-Gran Wayebʼ            → 0–12
-```
-
-This is controlled for the ordinary Haabʼ by:
-
-```javascript
-const HAAB_DAY_BASE = 0;
-```
-
-Gran Wayebʼ remains `0–12` in the community model because those values are part of the supplied anchor sequence.
-
----
-
-## Lords of the Night
-
-The Lords of the Night repeat every nine days:
-
-```text
-G1, G2, G3, G4, G5, G6, G7, G8, G9
-```
-
-The application advances this sequence once per physical day. The selected Haabʼ mode does not alter it.
-
----
-
-## Browser version
-
-Open `kin.html` directly in a modern browser or serve it through GitHub Pages. The page does not require a build step.
-
-### Gregorian input
-
-Accepted formats include:
-
-```text
-2026-12-31
-2026.12.31
-2026/12/31
-```
-
-The required order is:
-
-```text
-Year, Month, Day
-```
-
-Negative years can be used for BCE dates. Year zero is rejected. The input hint and validation message explain this order in every supported interface language.
-
-### Long Count input
-
-Enter five signed integer components:
-
-```text
-Bʼakʼtun.Kʼatun.Tun.Winal.Kin
-```
-
-Example:
-
-```text
-13.0.13.16.2
-```
-
-Negative components are accepted, allowing dates before `0.0.0.0.0`. Components outside their canonical ranges are converted to total elapsed days and normalized automatically. For example:
-
-```text
-0.0.0.0.-1  → -1.19.19.17.19
-13.0.0.0.-1 → 12.19.19.17.19
-```
-
-The converter accepts either dots or whitespace between the five components. The resulting normalized count uses the canonical ranges:
-
-```text
-Kʼatun: 0–19
-Tun:    0–19
-Winal:  0–17
-Kin:    0–19
-```
-
-Unlike the Python command-line programʼs optional `--strict-lc` mode, the browser always normalizes valid signed integer input.
-
-### Extended display setting
-
-Open **Haabʼ calculation settings** and select **Show the Extended Long Count** to display:
-
-```text
-Alautun.Kʼinchiltun.Kalabtun.Piktun.Bʼakʼtun.Kʼatun.Tun.Winal.Kin
-```
-
-The setting updates todayʼs date and any visible conversion immediately. It affects presentation only; it does not alter the JDN or any calendar calculation.
-
-For normalized dates at or beyond `±20 Bʼakʼtun`, extended display is automatic. A translated notice explains why the longer format is being shown.
-
----
-
-## Multilingual interface
-
-The browser interface currently includes:
-
-- English;
-- Spanish;
-- Kʼicheʼ;
-- Traditional Chinese (Taiwan);
-- Japanese;
-- Arabic;
-- Hindi;
-- Bahasa Indonesia;
-- Portuguese; and
-- Bengali.
-
-The Kʼicheʼ version has been revised independently within the project. Technical calendar names are retained where replacing them would require terminology that has not yet been established for this implementation.
-
-The interface uses **Cholqʼij** as the primary Kʼicheʼ-oriented name, with **Tzolkʼin** included parenthetically in some interface labels for cross-reference. Internal variables and functions likewise use `cholqij` rather than `tzolkin`.
-
-Calendar notations and names such as `13.0.13.16.2`, `Iqʼ`, `Ajpuʼ`, `Keme`, `Kumkʼu`, `Wayebʼ`, and `Gran Wayebʼ` remain calendar terms across interface languages.
-
-The Gregorian input example, Year–Month–Day explanation, signed Long Count guidance, Extended Long Count setting, and automatic-display notice are available in all ten interface languages. Community review and corrections to translations remain welcome.
-
----
-
-## Python command-line version
-
-### Interactive terminal mode
+The terminal program uses Python 3 and its standard library. Run the following command from the repository root to open the interactive menu.
 
 ```bash
 python long_count.py
 ```
 
-When started without a conversion flag, the program opens a terminal interface that:
+Choose a Haabʼ mode to start. Use the arrow keys and Enter, or select a numbered option. Press Q to go back. The terminal remembers the last displayed date during the session and can show its extended count. Interactive Gregorian input is year-first, using `YYYY-MM-DD`, `YYYY.MM.DD`, or `YYYY/MM/DD`.
 
-- asks the user to select the Community Gran Wayebʼ or standard Haabʼ calculation at startup;
-- displays todayʼs Maya calendar date automatically;
-- accepts Gregorian dates in the same one-line formats as the HTML;
-- accepts a five-part Long Count on one line;
-- remembers the last displayed date during the session;
-- can show that date in Extended Long Count format;
-- allows the Haabʼ mode, day-numbering base, and correlation constant to be changed without restarting; and
-- recalculates the last displayed date after a setting changes.
-
-In an interactive terminal, navigate with `↑` and `↓`, then press `Enter`. Number keys can select an item directly, and `Q` returns to the preceding menu. When raw-key navigation is unavailable, the program automatically presents an ordinary numbered menu instead.
-
-The interactive interface uses only the Python standard library; it does not require an additional menu package.
-
-### Convert from Gregorian
+For a single conversion, pass the date components as separate arguments.
 
 ```bash
-python long_count.py --from-gregorian 2026 1 22
-```
-
-### Convert from Long Count
-
-```bash
-python long_count.py --from-lc 13 0 0 0 0
-```
-
-### Select a correlation
-
-```bash
-python long_count.py --corr 584283 --from-gregorian 2012 12 21
-```
-
-### Select the Haabʼ mode
-
-Community Gran Wayebʼ mode is the default, matching the browser application:
-
-```bash
-python long_count.py --haab-mode great --from-gregorian 2012 12 21
-```
-
-Use the uninterrupted 365-day Haabʼ with:
-
-```bash
-python long_count.py --haab-mode standard --from-gregorian 2012 12 21
-```
-
-### Strict Long Count input
-
-```bash
-python long_count.py --from-lc 13 0 0 0 0 --strict-lc
-```
-
-Under the existing command-line design, normal mode can normalize out-of-range components, while `--strict-lc` enforces canonical component ranges. Run the following command for the options supported by the version on your system:
-
-```bash
+python long_count.py --from-gregorian 2012 12 21
+python long_count.py --from-lc 13 0 0 0 0 --haab-mode standard
+python long_count.py --from-lc 0 0 0 0 -1
 python long_count.py --help
 ```
 
-### Engine differences between Python and HTML
+| Option | Effect |
+| --- | --- |
+| `--corr 584283` | Set the integer epoch correlation. The default is 584283. |
+| `--haab-mode great` or `--haab-mode standard` | Select the community model (default) or the continuous Haabʼ. |
+| `--haab-day-base 0` or `--haab-day-base 1` | Number ordinary Haabʼ days from zero (default) or one. Gran Wayebʼ always runs from 0 to 12. |
+| `--strict-lc` | Reject out-of-range lower Long Count components instead of normalizing them with `--from-lc`. |
 
-The two implementations now share the principal conversion behavior, including signed five-part Long Count input, automatic normalization, Extended Long Count output, and the two Haabʼ modes. Some deliberate differences remain:
+Python uses historical year numbering and hyphenated diary output. Use the browser for Julian calendar input, compact dates, year zero, glyphs, searches, distance chains, astronomy, and file exports.
 
-- Python integers have arbitrary precision, while the browser implementation uses JavaScript safe integers.
-- Python provides optional strict Long Count validation through `--strict-lc`; the HTML normalizes input automatically.
-- Python can change the correlation constant and Haabʼ day-numbering base at runtime; the HTML keeps GMT JDN `584283` and zero-based Haabʼ numbering fixed.
-- The terminal and browser interfaces are intentionally different. The browser prioritizes a compact graphical presentation, while Python provides keyboard-driven menus and command-line flags.
+## Project and acknowledgments
 
----
+[Myron Alexander Socop Arango](https://alexsocop.github.io/) began LongCount around 2024. [Sia MingYean](https://smy1.github.io/) collaborated during the initial phase, which focused on reading the Maya calendar and converting between Gregorian and Long Count dates.
 
-## Mathematical principles
+The later research tools draw on [*Maya Calendar Calculations*](https://classicmayan.org/portal/doc/171) by Christian Prager and Tobias Mercer at the University of Bonn. Their [web application](https://classicmayan.org/calendar-calculations/) informed the date search, distance, and astronomy workflows. LongCount implements these calculations independently.
 
-The implementation relies on:
+### Repository and contributions
 
-1. **Absolute day counting:** Gregorian dates and Long Count dates are connected through JDN.
-2. **Mixed-radix representation:** elapsed days are divided into Long Count units.
-3. **Modular arithmetic:** the 20-name, 13-number, 365-day, 9-day, and 18,988-day cycles wrap to their starting positions.
-4. **Independent counts:** Long Count, Cholqʼij, Haabʼ, and the Lords of the Night advance according to their own rules.
-5. **Selectable Haabʼ interpretations:** the browser can preserve the standard 365-day model or display the community-informed Gran Wayebʼ model.
+| Path | Purpose |
+| --- | --- |
+| [kin.html](kin.html) | Main self-contained browser application |
+| [long_count.py](long_count.py) | Interactive terminal and command-line converter |
+| [hoy.html](hoy.html) | Earlier daily calendar page written by Sia MingYean and edited by Alex Socop |
+| [assets/glyphs/](assets/glyphs/) | SVG artwork for the five Long Count periods |
+| [assets/fonts/](assets/fonts/) | Mayan numeral font and license |
 
----
+[Open an issue](https://github.com/alexsocop/LongCount/issues) or submit a pull request. For calculation reports, include the input, calendar, correlation, Haabʼ mode, expected result, and actual result. For language or cultural corrections, include the current wording, proposed wording, and relevant linguistic or community context.
 
-## Current implementation summary
+### License and bundled components
 
-- Haabʼ numbering is zero-based.
-- The standard Haabʼ remains a continuous 365-day cycle.
-- Community Gran Wayebʼ mode is the default browser setting.
-- Community Gran Wayebʼ mode is also the default Python setting and can be changed with `--haab-mode standard`.
-- Gran Wayebʼ replaces the final regular five-day Wayebʼ of each 52-Haab block.
-- Gran Wayebʼ contains 13 days numbered `0–12`.
-- The confirmed anchor is `2013-01-02 = 0 Gran Wayebʼ`.
-- The complete community-adjusted cycle is 18,988 days.
-- The rule is extrapolated backward and forward with floor-modulo arithmetic.
-- The 2012 boundary sequence runs from `8 Kumkʼu` through `19 Kumkʼu`, followed by `0–12 Gran Wayebʼ`, then `0 Pop`.
-- The standard result for `13.0.0.0.0` is `4 Ajpuʼ, 3 Kʼankʼin`.
-- Internal 260-day-cycle identifiers use `cholqij` terminology.
-- The Kʼicheʼ day name is `Keme`.
-- The HTML supports bidirectional Gregorian/Long Count conversion.
-- Gregorian guidance uses `2026-12-31` to make the Year–Month–Day order explicit in every interface language.
-- The HTML accepts negative and noncanonical five-part Long Count input and normalizes it automatically.
-- The HTML provides optional Extended Long Count output and activates it automatically at `±20 Bʼakʼtun` and beyond.
-- The Mayan-numeral display expands to include higher Long Count positions when extended output is active.
-- Unicode Mayan numerals are arranged in two columns and read row by row in zig-zag order.
-- `NotoSansMayanNumerals-Regular.woff2` is hosted locally under `assets/fonts/`.
-- The browser interface supports ten languages and right-to-left layout for Arabic.
+LongCount is distributed under the [GNU General Public License, version 3](LICENSE). The bundled components retain their own license notices.
 
----
-
-## License
-
-See the repositoryʼs main license file for the terms that apply to the projectʼs source code.
-
-The locally hosted **Noto Sans Mayan Numerals** font is distributed under the SIL Open Font License. Its license text is included separately at:
-
-```text
-assets/fonts/OFL.txt
-```
-
-The font license does not replace or modify the license applied to the projectʼs own source code.
+- [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 provides lunar and eclipse calculations.
+- [fflate](https://github.com/101arrowz/fflate) 0.8.2 packages spreadsheet exports and compresses PDF data.
+- [Noto Sans Mayan Numerals](assets/fonts/NotoSansMayanNumerals-Regular.woff2) supplies the Unicode numerals `U+1D2E0–U+1D2F3` under the [SIL Open Font License](assets/fonts/OFL.txt).
+- A DejaVu Sans Mono subset supports searchable English PDF output. Its license notice is included in [kin.html](kin.html).
